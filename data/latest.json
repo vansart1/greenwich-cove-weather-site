@@ -1,81 +1,83 @@
 {
-  "generated_at": "2026-11-29T16:01:34-05:00",
+  "generated_at": "2026-11-30T16:01:48-05:00",
   "storm": {
     "risk_level": "low",
-    "summary_layperson": "No storms anywhere nearby tonight — radar is clear and the air is too stable for thunderstorms, so Greenwich should have a quiet, dry evening like the surrounding towns.",
+    "summary_layperson": "No storms in sight tonight — skies are clear behind today's cold front, and the only weather story is a gusty, chilly northwest wind that eases slowly through the evening.",
     "local_effect": "neutral",
-    "local_effect_blurb": "No marine-layer buffer: the air–water gap is already only 2°F at 4 PM and flips to the air being colder than the Sound (about −3°F) by 8 PM, so the Sound plays no protective role tonight.",
-    "detail_html": "<p><strong>Regional picture:</strong> KOKX radar shows no echoes anywhere in range, there are no NWS watches, warnings, or advisories, and the model shows zero instability (CAPE 0 J/kg). The upper-level winds are strong (about 50 kt of shear from the WSW), but without unstable air there is nothing for storms to feed on.</p><p><strong>Local modifier — none in play:</strong> The cove's usual storm buffer comes from cool Sound water under warmer air, which makes a stable layer that weakens incoming storms. Today the Sound is 51°F and the air is 53–54°F, a gap of only 2°F, well under the ~5°F needed for the buffer to matter. The Sound holds its temperature while the air cools after sunset (4:27 PM), so the gap closes completely by 5 PM and turns negative (air colder than water) by 6 PM, reaching about −3°F by 8 PM.</p><p><strong>Sea breeze:</strong> None. Sunset was at 4:27 PM, before the window opens, and the land–sea temperature difference was too small all afternoon to drive one. The light southerly tonight is the background wind, not a sea breeze.</p><p><strong>Most likely outcome:</strong> A dry, uneventful evening in the cove and in the towns around it. With no storms around, the Sound makes no difference either way.</p><p><strong>What would change the call:</strong> Only new echoes showing up to the west on radar or a new NWS alert. Neither looks likely with zero instability in the forecast.</p>"
+    "local_effect_blurb": "No marine-layer buffer tonight: the air–water gap is already down to 2°F at 4 PM and flips negative (air colder than the 51°F Sound) by 5 PM, falling to about −5°F by 7 PM.",
+    "detail_html": "<p><strong>Regional picture:</strong> a cold front has already cleared the area. KOKX radar shows no echoes anywhere in the approach sector, there are no NWS watches, warnings or advisories, and the HRRR model shows <strong>zero instability</strong> (CAPE 0 J/kg). Upper-level winds are strong (about 56 kt of shear from the southwest), but with no instability to feed on, that shear has nothing to organize — it shows up as surface gusts, not thunderstorms.</p><p><strong>Local modifiers:</strong> neither of the cove's usual effects is in play. The cool-Sound \"marine layer\" — a stable cushion that forms when the water is much colder than the air and tends to choke incoming storms — needs an air–water gap of roughly 5°F. Today the gap is just <strong>2°F at 4 PM</strong> (air 53°F vs. Sound water 51°F), and as the air cools after the 4:26 PM sunset while the Sound holds its temperature, the gap closes and reverses: about −1°F by 5 PM and −5°F by 7 PM. The sea breeze is also absent — winds are offshore from the northwest everywhere on the Sound, and the sun is down for the whole evening.</p><p><strong>What the reversed gap does mean:</strong> with the Sound now warmer than the air above it, the air over the water is unstable and mixes well. That keeps the strong winds aloft reaching down to the surface on the water even after dark, so the open Sound and the cove mouth will stay gustier than inland spots that calm down at night.</p><p><strong>Most likely outcome:</strong> dry and clear through the evening for the cove and surrounding towns alike, with temperatures falling into the mid-40s by 7 PM. No storm difference between the cove and inland.</p><p><strong>What would change the call:</strong> very little on this setup. An NWS wind advisory would be the most plausible update given gusts near 40 kt at the Western Sound buoy this afternoon; any radar return tonight would be a surprise and worth a re-publish.</p>"
   },
   "wind": {
     "forecast_window": {
       "start": "17:00",
       "end": "22:00"
     },
-    "regime": "B-light",
-    "regime_label": "Light southerly gradient wind — no sea breeze after dark",
+    "regime": "B-strong",
+    "regime_label": "Strong post-frontal northwest wind — no sea breeze",
     "hourly": [
       {
         "time": "17:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 170,
-        "dir_compass": "S",
-        "shift_note": "softening after sunset, backing left"
+        "speed_kt": 20,
+        "gust_kt": 33,
+        "dir_deg": 286,
+        "dir_compass": "WNW",
+        "shift_note": "strong and gusty, puffs from NW"
       },
       {
         "time": "18:00",
-        "speed_kt": 4,
-        "gust_kt": 7,
-        "dir_deg": 165,
-        "dir_compass": "SSE",
-        "shift_note": "lightest hour, may go patchy"
+        "speed_kt": 19,
+        "gust_kt": 31,
+        "dir_deg": 285,
+        "dir_compass": "WNW",
+        "shift_note": "steady, gusts easing slightly"
       },
       {
         "time": "19:00",
-        "speed_kt": 5,
-        "gust_kt": 8,
-        "dir_deg": 170,
-        "dir_compass": "S",
-        "shift_note": "slight right shift, filling back in"
+        "speed_kt": 16,
+        "gust_kt": 27,
+        "dir_deg": 280,
+        "dir_compass": "W",
+        "shift_note": "backing a touch, softening"
       },
       {
         "time": "20:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 171,
-        "dir_compass": "S",
-        "shift_note": "steady"
+        "speed_kt": 15,
+        "gust_kt": 25,
+        "dir_deg": 280,
+        "dir_compass": "W",
+        "shift_note": "gradual easing (extrapolated)"
       },
       {
         "time": "21:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 172,
-        "dir_compass": "S",
-        "shift_note": "steady (estimated, beyond model data)"
+        "speed_kt": 14,
+        "gust_kt": 23,
+        "dir_deg": 280,
+        "dir_compass": "W",
+        "shift_note": "still breezy (extrapolated)"
       },
       {
         "time": "22:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 173,
-        "dir_compass": "S",
-        "shift_note": "steady (estimated, beyond model data)"
+        "speed_kt": 13,
+        "gust_kt": 21,
+        "dir_deg": 280,
+        "dir_compass": "W",
+        "shift_note": "slowly easing (extrapolated)"
       }
     ],
-    "tactics_blurb": "Light southerly blowing straight up the cove, edging toward SSE — the west side (right going upwind) should hold a little more breeze, out of the shadow of Greenwich Point. Favor the right side of the beat and keep clear of the Tod's Point shore, where it will be lightest and shiftiest.",
-    "favored_side": "right",
-    "tactics_detail_html": "<p><strong>Regime:</strong> Light gradient wind, no sea breeze. Sunset is at 4:27 PM, so the whole 5–10 PM window is after dark, and there was no thermal to begin with: the air–water temperature difference is only 2.2°F and just over half of coastal stations show southerly flow (55% vs 25% inland), short of a real sea breeze. What's blowing is the background southerly, about 7–8 kt at RYC right now (10-min average 10.4 kt, gusting 14.7) and easing as the day ends.</p><p><strong>Speed through the window:</strong> The model has the wind dropping to about 5–6 kt at 5 PM, bottoming out near 4 kt around 6 PM, then filling back to 5–6 kt from 7 to 8 PM. The model data stops at 8 PM, so the 9 and 10 PM numbers are a carry-forward of that steady trend, not a model forecast. One factor helps: after dark the air gets colder than the 51°F Sound (about 3°F colder by 8 PM), which keeps the air over the water stirred up, so the breeze on the water should hold up better than on land.</p><p><strong>Direction and favored side:</strong> Due south to SSE (165–173°). A southerly runs straight up the cove axis and gives the cleanest flow. As it edges toward SSE, Greenwich Point starts to shelter the east side of the course. Pressure favors the <strong>west side</strong>, which is the right side going upwind. The east shore near Tod's Point will be lighter and shiftier.</p><p><strong>Shift character:</strong> No persistent trend. Expect a small leftward drift into the 6 PM low, then a slow return right. In wind this light, the direction can wander 10–20° in individual puffs. Regional stations are in strong agreement on SSW–S (93% direction agreement), so big swings are unlikely, but local stations are very light (1–2 kt at the nearby APRS sites), which hints the shoreline is already calming down.</p><p><strong>What racers will feel:</strong> 4–6 kt with puffs to 8–9. That's fine for dinghies and light-air keelboats but slow going for heavier boats, and there's a real chance of a lull or postponement around 6 PM. It's also a cold, dark late-November evening, so plan for lights and cold-weather gear if anyone heads out.</p>"
+    "tactics_blurb": "Big-breeze, gusty west-northwest wind behind the cold front — strongest pressure mid-cove and toward the mouth, with holes along the Greenwich shore. Stay center, reef early, and play the 15–20° gust oscillations rather than banking on one side.",
+    "favored_side": "center",
+    "tactics_detail_html": "<p><strong>The call: strong gradient wind — no sea breeze, big-breeze day.</strong> A cold front passed earlier today and the northwest flow behind it is doing all the work. Riverside YC reads <strong>WNW 21 kt gusting 37</strong> (10-minute average 22.5 kt), and the Western Sound buoy shows WNW 25 gusting 41. The regional average across the main airport and buoy stations is 17 kt. There is no sea breeze ingredient at all: the air–water temperature difference is only 2°F (air 53°F, Sound 51°F), every station on the Sound reads offshore, and the sun sets at 4:26 PM — before the window opens.</p><p><strong>Model vs. reality:</strong> the HRRR model forecasts only ~10 kt right now while the cove is reading over 20, so it is badly under-calling this post-frontal wind. The speeds above are <strong>anchored to the observed cove wind</strong> and then eased along the model's own trend (holding through 6 PM, dropping about 20% by 7 PM). The NWS forecast — northwest around 15 kt with gusts near 30 — sits close to this. After 7 PM the model data ran out, so 8–10 PM rows assume a continued slow decline; the Sound is now warmer than the air, which keeps the water well-mixed and gusty after dark, so a fast collapse is unlikely.</p><p><strong>Where the pressure is:</strong> in west-to-northwest flow the wind is channeled down the Sound from the New York end — steady in direction but stronger mid-Sound, with holes and lulls in the lee of the Connecticut shore. Inside the cove, the more northwesterly puffs come off land over trees and houses, so the best average pressure sits in the middle of the cove and toward the mouth, away from the immediate shoreline wind shadow. Nearby shore stations confirm the gradient: Old Greenwich and Port Chester both read 10–12 kt westerly, while one sheltered sensor at Old Greenwich reads nearly calm — classic lee shelter, not an absence of wind.</p><p><strong>Shift character:</strong> direction holds WNW early and backs slightly toward due west by 7 PM. Expect puffy, oscillating northwest-ish gusts of 15–20° rather than a persistent shift — tack on the headers and stay near the middle so you can use either side.</p><p><strong>What racers will feel:</strong> 20 kt with gusts in the low 30s at 5 PM is survival-mode for small boats and heavy air for everything else; by 8–10 PM it should ease to the mid-teens gusting low 20s — still a full-reef breeze. It will also be dark the whole window and cold, with air in the mid-40s by 7 PM.</p>"
   },
   "conditions": {
-    "sky": "Partly Sunny",
-    "temp_f": 53.4,
-    "feels_like_f": 53.4
+    "sky": "Sunny",
+    "temp_f": 53,
+    "feels_like_f": 53
   },
   "data_caveats": [
-    "HRRR model data ends at 8 PM (forecast hours f06–f12 failed to download); 9 and 10 PM wind rows are extrapolated from the 7–8 PM trend.",
-    "HRRR provides no gust field; gusts are estimated from sustained speed.",
-    "Buoy 44040 (Western LIS) offline — UConn data feed returned a 404; over-water wind and temperature fall back to Bridgeport Harbor (BRHC3) and shore stations."
+    "HRRR model data ends at 7 PM (forecast hours f05–f12 not yet available); 8, 9 and 10 PM wind rows are extrapolated from the 5–7 PM trend.",
+    "HRRR is under-forecasting the post-frontal wind by roughly half (10 kt modeled vs. 21 kt observed at RYC); speeds are anchored to RYC and buoy observations.",
+    "HRRR provides no gust field; gusts are estimated from the observed gust-to-sustained ratio.",
+    "KBDR and KHPN structured wind was missing; values taken from METAR text (observations ~65 min old).",
+    "KISP (Islip) and KWST (Westerly) flagged as outliers and excluded."
   ]
 }
