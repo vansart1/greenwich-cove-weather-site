@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-07T16:01:44-05:00",
+  "generated_at": "2026-12-08T16:01:10-05:00",
   "storm": {
-    "risk_level": "moderate",
-    "summary_layperson": "No storms or rain anywhere nearby — the issue tonight is wind: a Wind Advisory runs until 7 PM with gusts near 30 mph at the cove, easing through the evening.",
+    "risk_level": "low",
+    "summary_layperson": "No storms on radar and no weather alerts — a dry, chilly evening with nothing threatening the cove.",
     "local_effect": "neutral",
-    "local_effect_blurb": "No marine-layer buffer tonight — the Sound (52°F) is already as warm as the air at 4 PM and the air keeps cooling to ~45°F by 7 PM, so the cove behaves like everywhere else.",
-    "detail_html": "<p><strong>Regional picture:</strong> A cold front has cleared the area and a dry, gusty northwest-to-west wind has taken over behind it. KOKX radar shows no echoes at all within range, the atmosphere has essentially no storm fuel (CAPE about 10 J/kg), and the sky is clear. There is no thunderstorm or rain risk for the evening.</p><p><strong>Why the risk is still “moderate”:</strong> NWS Upton has a <strong>Wind Advisory</strong> in effect until <strong>7:00 PM</strong>. Riverside YC is reading NW 23 kt gusting 30 kt right now (10-minute average 19 kt), Bridgeport has W 17 gusting 27, and the NWS forecast calls for west wind around 24 mph with gusts as high as 44 mph. Secure loose gear on docks and moored boats; small craft should expect a rough, gusty ride until well after dark.</p><p><strong>Local effect — none in play:</strong> The Sound’s protective “marine layer” only forms when the water is at least ~5°F cooler than the air. Today the water is 52°F and the air at 4 PM is about the same, so that gap is already gone. After sunset (4:25 PM) the air cools further — to roughly 48°F by 5 PM and 45°F by 7 PM — while the water stays put, so the air ends up <strong>colder</strong> than the Sound. That does nothing to shelter the cove; if anything it keeps the wind mixing down to the surface a little longer over open water.</p><p><strong>Most likely outcome:</strong> Dry and clear all evening, with the cove seeing the same gusty conditions as the rest of the coast. Gusts should step down after the advisory ends around 7 PM, though a fresh breeze lingers past 10 PM.</p><p><strong>What would change the call:</strong> Nothing storm-related is on the horizon. The only adjustment would be if the wind holds stronger than forecast past 7 PM, in which case NWS could extend the advisory.</p>"
+    "local_effect_blurb": "No marine-layer buffer tonight: the air (about 45°F) is already colder than the 52°F Sound, and the gap widens to ~10°F colder by 6 PM — but with no storms around, it doesn't matter.",
+    "detail_html": "<p><strong>Regional picture:</strong> KOKX radar shows no echoes anywhere in range, there are no NWS watches, warnings or advisories, and the atmosphere has no thunderstorm fuel — CAPE (a measure of storm energy) is 0 J/kg. A dry westerly flow covers the whole region.</p><p><strong>Local modifier:</strong> On summer evenings the cool Sound often builds a stable layer of chilled air near the water that weakens incoming storms. That only works when the air is warmer than the water. Tonight it's the reverse — Sound water is 52°F while the air is about 45°F and forecast to drop to about 42°F by 6 PM, so the air sits 7–10°F <em>colder</em> than the water. There is no protective layer, and none will form this evening.</p><p><strong>Most likely outcome:</strong> Quiet and dry at the cove and across surrounding towns alike — no difference between the shoreline and inland tonight.</p><p><strong>What would change the call:</strong> Nothing in the current data points to convective weather. The model run only reaches 6 PM so far; a later update would catch any surprise, but with zero instability this is a low-uncertainty call.</p>"
   },
   "wind": {
     "forecast_window": {
@@ -13,71 +13,70 @@
       "end": "22:00"
     },
     "regime": "B-moderate",
-    "regime_label": "Fresh gradient wind behind a cold front — no sea breeze",
+    "regime_label": "Moderate west-southwest gradient wind — no sea breeze",
     "hourly": [
       {
         "time": "17:00",
-        "speed_kt": 17,
-        "gust_kt": 27,
-        "dir_deg": 298,
-        "dir_compass": "WNW",
-        "shift_note": "puffy, oscillating ±15°"
+        "speed_kt": 8,
+        "gust_kt": 12,
+        "dir_deg": 235,
+        "dir_compass": "SW",
+        "shift_note": "steady, after dark"
       },
       {
         "time": "18:00",
-        "speed_kt": 16,
-        "gust_kt": 25,
-        "dir_deg": 298,
-        "dir_compass": "WNW",
-        "shift_note": "easing slowly, still puffy"
+        "speed_kt": 9,
+        "gust_kt": 13,
+        "dir_deg": 240,
+        "dir_compass": "WSW",
+        "shift_note": "slow right shift"
       },
       {
         "time": "19:00",
-        "speed_kt": 15,
-        "gust_kt": 23,
-        "dir_deg": 300,
-        "dir_compass": "WNW",
-        "shift_note": "gusts easing as advisory ends"
+        "speed_kt": 8,
+        "gust_kt": 12,
+        "dir_deg": 245,
+        "dir_compass": "WSW",
+        "shift_note": "right shift continuing (extrapolated)"
       },
       {
         "time": "20:00",
-        "speed_kt": 14,
-        "gust_kt": 21,
-        "dir_deg": 300,
-        "dir_compass": "WNW",
-        "shift_note": "steadier, smaller puffs"
+        "speed_kt": 8,
+        "gust_kt": 12,
+        "dir_deg": 250,
+        "dir_compass": "WSW",
+        "shift_note": "steady (extrapolated)"
       },
       {
         "time": "21:00",
-        "speed_kt": 13,
-        "gust_kt": 20,
-        "dir_deg": 300,
-        "dir_compass": "WNW",
-        "shift_note": "slowly settling"
+        "speed_kt": 7,
+        "gust_kt": 11,
+        "dir_deg": 250,
+        "dir_compass": "WSW",
+        "shift_note": "softening slightly (extrapolated)"
       },
       {
         "time": "22:00",
-        "speed_kt": 12,
-        "gust_kt": 19,
-        "dir_deg": 300,
-        "dir_compass": "WNW",
-        "shift_note": "settling, steady direction"
+        "speed_kt": 7,
+        "gust_kt": 10,
+        "dir_deg": 255,
+        "dir_compass": "WSW",
+        "shift_note": "softening slightly (extrapolated)"
       }
     ],
-    "tactics_blurb": "Gusty, shifty offshore west-northwesterly — stay in the middle of the cove away from the wind shadow of the NW shore, and play the big puffs and oscillations rather than banging a corner.",
-    "favored_side": "center",
-    "tactics_detail_html": "<p><strong>What kind of day:</strong> This is a <strong>gradient-wind day with no sea breeze</strong> — the wind is driven by the pressure pattern behind a departing cold front, not by land heating. The air–water temperature difference is about 0°F (52°F water, ~52°F air), well short of the ~5°F needed for a sea breeze, and not a single coastal station shows a southerly. Sunset was 4:25 PM, so the whole window is after dark and there is no thermal to collapse — the breeze holds and fades gradually instead of shutting off.</p><p><strong>The numbers:</strong> Riverside YC reads NW 23 kt gusting 30 (10-minute average 19 kt), Bridgeport W 17 gusting 27, Groton WNW 16 gusting 26. The regional station average is about 14 kt, putting this at the strong end of a moderate gradient day, with a Wind Advisory until 7 PM. Expect high teens with gusts in the mid-20s at the start of the window, settling to about 12 kt gusting 19 by 10 PM as the air near the surface cools and the gusts stop mixing down as efficiently.</p><p><strong>Model vs. observations:</strong> The HRRR model is running well behind reality — it has only 9–12 kt and a due-west direction, while the stations show nearly double that from the northwest (about 25° to the right of the model). The forecast speeds and directions here are anchored to the observations and the NWS forecast rather than raw model output. The model run also stops at 7 PM, so <strong>8–10 PM is extrapolated</strong> from the current trend — treat those hours as lower confidence.</p><p><strong>Where the pressure is:</strong> With west-northwest wind blowing off the land, the cove is puffy everywhere. The best average pressure tends to sit in the middle of the cove, away from the immediate lee of the trees and houses on the northwest shore. Big puffs come off that shore with holes between them, and the direction swings 15–30° as they pass.</p><p><strong>How to sail it:</strong> This is an oscillating offshore breeze — tack on the headers, take the lifts, and stay near the middle rather than committing to a side. In 17–27 kt most small boats will be fully powered up or overpowered through 7 PM; reef or depower early and keep a close eye on the gusts. Conditions become more manageable after 8 PM.</p>"
+    "tactics_blurb": "Steady west-southwest gradient breeze around 8 kt that slowly veers through the evening — favor the right side. Start toward the right end and work right on the first beat; expect more pressure toward the cove mouth.",
+    "favored_side": "right",
+    "tactics_detail_html": "<p><strong>Regime:</strong> This is a moderate gradient-wind day with no sea breeze in play. Sunset is at 4:25 PM, so the entire 5–10 PM window is after dark, and the air (about 45°F) is colder than the 52°F Sound — there is no land–water heating to drive a sea breeze. The wind is the large-scale west-southwest flow: authoritative stations around the region average about 9 kt, with strong agreement on direction (WSW, ~250°).</p><p><strong>Cove readings:</strong> Riverside YC shows SW 229° at a 10-minute average of 7.2 kt, gusting near 11 kt. Out on the Sound, buoy 44040 has WSW 252° at about 14 kt gusting 18 — a typical gap for this direction, which channels down the Sound and runs stronger mid-Sound with softer spots near the Connecticut shore.</p><p><strong>Shift character:</strong> The HRRR model holds SW (225–235°) but the observations are already about 25° further right, and winds aloft are turning westerly through 6 PM. Expect a slow, persistent right (clockwise) shift from SW toward WSW over the evening rather than oscillations. Because this is a gradient-wind day, not a sea-breeze day, the sea-breeze direction correction doesn't apply; the forecast directions are nudged toward the observations.</p><p><strong>Where the pressure is:</strong> In SW–WSW flow the cove fills fairly evenly, with slightly more breeze toward the mouth and the less-sheltered east side. Combined with the persistent right shift, the right side of the course pays — get there early.</p><p><strong>What the fleet will feel:</strong> Roughly 7–9 kt with puffs to 12–13 — a full-hiking breeze for dinghies early, easing 1–2 kt after 9 PM as the night air settles. Gradient wind doesn't die with the sun, so no drifter expected. It will be cold: air in the low 40s and falling.</p>"
   },
   "conditions": {
     "sky": "Sunny",
-    "temp_f": 54.5,
-    "feels_like_f": 54.5
+    "temp_f": 49.2,
+    "feels_like_f": 49.2
   },
   "data_caveats": [
-    "Western LIS buoy 44040 offline (UConn data server timed out) — no over-water wind reading.",
-    "HRRR forecast only available through 7 PM; 8–10 PM wind is extrapolated from the current trend and the NWS forecast.",
-    "HRRR is under-forecasting wind speed by roughly half and backing the direction ~25° vs. observations — forecast anchored to Riverside YC and coastal stations.",
-    "KHPN (White Plains) anemometer down; KISP reading flagged as an outlier — both excluded.",
-    "Marine-layer analysis uses Bridgeport Harbor water temperature (52°F) in place of the offline buoy."
+    "HRRR forecast only available through 6 PM; 7–10 PM wind is extrapolated from the current trend, winds aloft, and observations.",
+    "HRRR is backing the wind direction ~25° vs. current observations (SW vs. WSW) — forecast directions nudged toward observations.",
+    "Marine-layer trend covers only through 6 PM; it uses raw HRRR air temps with no bias correction.",
+    "KHPN (White Plains) structured wind missing; using its METAR report instead."
   ]
 }
