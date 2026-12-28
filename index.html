@@ -167,6 +167,16 @@
       (Stamford station, 2.5 mi from the cove)</a>, fetched live when the page loads.</p>
   </section>
 
+  <section class="card">
+    <h2>Barometric pressure</h2>
+    <p class="tide-status" id="pressure-status">Loading pressure readings…</p>
+    <div class="tide-chart" id="pressure-chart-wrap"></div>
+    <p class="tide-source">Readings from the
+      <a href="https://www.weather.gov/wrh/timeseries?site=KHPN">National Weather Service
+      (Westchester County Airport, about 7 mi from the cove)</a>, adjusted to sea level
+      and fetched live when the page loads.</p>
+  </section>
+
   <p class="actions-note">
     The forecast refreshes automatically every day at 4:30 PM. For a fresh run at
     another time, click <em>Refresh forecast</em> below — Victor will get a phone
@@ -412,6 +422,155 @@
 
     var n = coveNow();
     setTarget(n.date, n.minutes, true);
+  })();
+
+  // Pressure card: fetch the last 24 hours of airport readings and draw them
+  // client-side, so each page load shows the latest posted reading.
+  (function() {
+    var API = 'https://api.weather.gov/stations/KHPN/observations';
+    var HOUR = 3600000;
+    var MAX_GAP = 2 * HOUR;   // break the line rather than draw across an outage
+    var STEADY = 0.5;         // mbar over 3 h; smaller changes are reading noise
+
+    var statusEl = document.getElementById('pressure-status');
+    var chartEl = document.getElementById('pressure-chart-wrap');
+    if (!statusEl || !chartEl) return;
+
+    // Always show cove time, whatever timezone the visitor is in.
+    function coveFmt(t, opts) {
+      opts.timeZone = 'America/New_York';
+      return new Intl.DateTimeFormat('en-US', opts).format(new Date(t));
+    }
+    function fmtTime(t) { return coveFmt(t, { hour: 'numeric', minute: '2-digit' }); }
+    function fmtDay(t) {
+      return coveFmt(t, { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    // Some readings arrive with the pressure blank or flagged bad: skip those.
+    function parse(json) {
+      return (json.features || []).map(function(f) {
+        var b = f.properties.barometricPressure || {};
+        return { t: Date.parse(f.properties.timestamp), qc: b.qualityControl,
+                 v: typeof b.value === 'number' ? b.value / 100 : NaN };  // Pa to mbar
+      }).filter(function(p) {
+        return p.t && p.v > 900 && p.v < 1100 && p.qc !== 'X';
+      }).sort(function(a, b) { return a.t - b.t; });
+    }
+
+    // Change since the reading closest to 3 hours before the latest one, or
+    // null when there isn't one within 45 minutes of that mark.
+    function change3h(pts) {
+      var last = pts[pts.length - 1], target = last.t - 3 * HOUR, best = null;
+      pts.forEach(function(p) {
+        if (!best || Math.abs(p.t - target) < Math.abs(best.t - target)) best = p;
+      });
+      return Math.abs(best.t - target) <= 0.75 * HOUR ? last.v - best.v : null;
+    }
+
+    function renderStatus(pts, now) {
+      var last = pts[pts.length - 1], ch = change3h(pts);
+      var day = fmtDay(last.t) === fmtDay(now) ? '' : fmtDay(last.t) + ', ';
+      var s = '<strong>' + last.v.toFixed(1) + ' mbar</strong> ' +
+              '<span class="tide-when">as of ' + day + fmtTime(last.t) + '</span>';
+      if (ch !== null) {
+        s += ' \u2014 ';
+        if (Math.abs(ch) < STEADY) {
+          s += '<span class="tide-dir">Steady</span> over 3 hours';
+        } else {
+          s += (ch > 0
+            ? '<span class="tide-dir tide-rising">\u25b2 Rising</span>, up '
+            : '<span class="tide-dir tide-falling">\u25bc Falling</span>, down ') +
+            Math.abs(ch).toFixed(1) + ' mbar in 3 hours';
+        }
+      }
+      statusEl.innerHTML = s;
+    }
+
+    function renderChart(pts, now) {
+      var W = 640, H = 220, L = 36, R = 12, T = 26, B = 26;
+      var t0 = now - 24 * HOUR, last = pts[pts.length - 1];
+      var lo = pts[0], hi = pts[0];
+      pts.forEach(function(p) { if (p.v < lo.v) lo = p; if (p.v > hi.v) hi = p; });
+
+      // Keep at least a 6 mbar span so a quiet day looks flat, not jagged.
+      var pad = Math.max(1, (6 - (hi.v - lo.v)) / 2);
+      var span = hi.v - lo.v + 2 * pad;
+      var step = [1, 2, 5, 10, 20].filter(function(n) { return span / n <= 6; })[0] || 20;
+      var vmin = Math.floor((lo.v - pad) / step) * step;
+      var vmax = Math.ceil((hi.v + pad) / step) * step;
+      // Leave room for a label under the lowest point.
+      while ((lo.v - vmin) / (vmax - vmin) * (H - T - B) < 20) vmin -= step;
+      function x(t) { return L + (W - L - R) * (t - t0) / (24 * HOUR); }
+      function y(v) { return T + (H - T - B) * (vmax - v) / (vmax - vmin); }
+      function xy(p) { return x(p.t).toFixed(1) + ' ' + y(p.v).toFixed(1); }
+
+      var s = '<text x="' + (L - 5) + '" y="' + (T - 12) + '" class="tyl">mbar</text>';
+      for (var v = vmin; v <= vmax; v += step) {
+        s += '<line x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
+             '" y2="' + y(v).toFixed(1) + '" class="tg"/>' +
+             '<text x="' + (L - 5) + '" y="' + (y(v) + 3).toFixed(1) +
+             '" class="tyl">' + v + '</text>';
+      }
+      var names = { 0: '12 AM', 6: '6 AM', 12: 'Noon', 18: '6 PM' };
+      for (var t = Math.ceil(t0 / HOUR) * HOUR; t <= now; t += HOUR) {
+        var name = names[parseInt(coveFmt(t, { hour: '2-digit', hour12: false }), 10) % 24];
+        if (!name) continue;
+        var tx = Math.min(Math.max(x(t), L + 14), W - R - 14);
+        s += '<text x="' + tx.toFixed(1) + '" y="' + (H - 8) + '" class="txl">' +
+             name + '</text>';
+      }
+
+      var runs = [[pts[0]]];
+      for (var i = 1; i < pts.length; i++) {
+        if (pts[i].t - pts[i - 1].t > MAX_GAP) runs.push([]);
+        runs[runs.length - 1].push(pts[i]);
+      }
+      runs.forEach(function(r) {
+        var d = 'M' + r.map(xy).join('L');
+        s += '<path d="' + d + 'L' + x(r[r.length - 1].t).toFixed(1) + ' ' + (H - B) +
+             'L' + x(r[0].t).toFixed(1) + ' ' + (H - B) + 'Z" class="tarea"/>' +
+             '<path d="' + d + '" class="tline"/>';
+      });
+
+      // Label the day's high and low, unless they'd collide with the latest dot.
+      [[hi, -9], [lo, 16]].forEach(function(e) {
+        var p = e[0];
+        if (hi.v - lo.v < STEADY || Math.abs(x(p.t) - x(last.t)) < 50) return;
+        var lx = Math.min(Math.max(x(p.t), L + 18), W - R - 18);
+        s += '<circle cx="' + x(p.t).toFixed(1) + '" cy="' + y(p.v).toFixed(1) +
+             '" r="3" class="tdot"/><text x="' + lx.toFixed(1) + '" y="' +
+             (y(p.v) + e[1]).toFixed(1) + '" class="thl">' + p.v.toFixed(1) + '</text>';
+      });
+      // Label the latest dot on the side the line isn't coming from.
+      var recent = pts.filter(function(p) { return last.t - p.t <= 3 * HOUR; });
+      var mean = recent.reduce(function(a, p) { return a + p.v; }, 0) / recent.length;
+      var cy = y(last.v) + (last.v < mean ? 18 : -11);
+      var cx = Math.min(Math.max(x(last.t), L + 20), W - R - 20);
+      s += '<circle cx="' + x(last.t).toFixed(1) + '" cy="' + y(last.v).toFixed(1) +
+           '" r="5" class="tmdot"/><text x="' + cx.toFixed(1) + '" y="' +
+           cy.toFixed(1) + '" class="tml">' + last.v.toFixed(1) + '</text>';
+
+      chartEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H +
+        '" xmlns="http://www.w3.org/2000/svg" role="img" ' +
+        'aria-label="Barometric pressure in millibars over the last 24 hours">' +
+        s + '</svg>';
+    }
+
+    var now = Date.now();
+    var start = new Date(now - 24 * HOUR).toISOString().slice(0, 19) + 'Z';
+    fetch(API + '?start=' + start, { cache: 'no-cache' }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(j) {
+      var pts = parse(j);
+      if (!pts.length) throw new Error('empty');
+      renderStatus(pts, now);
+      renderChart(pts, now);
+    }).catch(function() {
+      statusEl.textContent =
+        'Pressure data unavailable right now \u2014 see the National Weather Service link below.';
+      chartEl.innerHTML = '';
+    });
   })();
 
   // Refresh-button handler: POST /refresh, show inline feedback.
