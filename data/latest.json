@@ -1,85 +1,38 @@
 {
-  "generated_at": "2026-12-28T13:00:52-05:00",
+  "generated_at": "2026-12-28T16:02:00-05:00",
   "storm": {
     "risk_level": "moderate",
-    "summary_layperson": "A strong nor'easter is bringing heavy rain, damaging wind gusts and coastal flooding today, with no thunderstorms expected; the wind and rain ease through the evening, and the Sound offers no extra protection here compared with nearby towns.",
+    "summary_layperson": "No thunderstorms today, but a wind-driven rainstorm is under way with high wind, coastal flood, and flood alerts in effect — the Sound offers the cove no protection from this one, so expect the same conditions as the surrounding towns.",
     "local_effect": "neutral",
-    "local_effect_blurb": "No marine-layer buffer today: the Sound (48°F) is already warmer than the air (45°F), and with sunset at 4:33 PM the gap only stays negative through the evening, so the cove gets the same weather as inland towns.",
-    "detail_html": "<p><strong>Regional picture:</strong> A strong coastal storm is crossing the area. NWS Upton has a <strong>High Wind Warning until 7 PM</strong>, a <strong>Coastal Flood Warning until 5 PM</strong>, and a <strong>Flood Watch until 7 AM Tuesday</strong>, with 1–2 inches of rain possible today. Riverside YC is reading NNE 21 kt gusting <strong>38 kt</strong>, and stations around western Long Island Sound show the same pattern.</p><p><strong>Not a thunderstorm setup:</strong> There is no instability in the atmosphere (CAPE is 0 J/kg, the measure of fuel for storms), so the radar echoes are steady rain bands rather than thunderstorm cells. Wind shear is very strong (~60 kt), but with no instability for it to act on it adds nothing to storm risk. The strongest echo near the cove is 52 dBZ, and the tracked bands about 9–15 mi to the W and WSW are moving <strong>away</strong> to the southwest at ~12 kt. No cell is on course for the cove.</p><p><strong>Local effect:</strong> The cove's usual protection is a stable layer of cool air over the Sound, which forms when the water is at least 5°F colder than the air. Today it is the other way round: the Sound is 48°F and the air is 45°F, so there is no layer. After sunset (4:33 PM) the air will cool a little while the water holds steady, which keeps the gap negative. That rules out a buffer this evening, and there is no sea breeze in midwinter either. The cove will see the same rain and wind as surrounding towns.</p><p><strong>Most likely outcome:</strong> Heavy rain and damaging gusts into the late afternoon, then gradual easing. The model has the wind dropping from ~21 kt at 5 PM to 12–14 kt by mid-evening, backing from N to NNW. Coastal flooding is the main hazard through the early-evening high tide. Flooding from rain on low roads stays possible overnight under the Flood Watch.</p><p><strong>What would change the call:</strong> The wind risk would go up if the warning were extended past 7 PM or gusts above 40 kt kept going after dark. The overall risk would drop to low once the watch and warnings expire and the rain bands clear east.</p>"
+    "local_effect_blurb": "No marine-layer buffer at all: the Sound (48°F) is already slightly warmer than the air (46–47°F), and the gap stays below zero through 8 PM as the evening cools.",
+    "detail_html": "<p><strong>Regional picture:</strong> This is a winter coastal storm, not a thunderstorm setup. Rain continues with a strong north-northeast wind; Bridgeport has gusted to 38 kt and Boston to 47 kt. Radar shows no thunderstorm cells (nothing at storm-strength reflectivity) and the atmosphere has <strong>zero instability (CAPE 0 J/kg)</strong>, so there is no lightning or hail risk despite very strong winds aloft (52 kt of shear, which only matters when there is instability to work with).</p><p><strong>Why the risk is moderate:</strong> NWS Upton has a <strong>High Wind Warning until 7 PM</strong>, a <strong>Coastal Flood Warning until 6 PM</strong>, and a <strong>Flood Watch until 7 AM Tuesday</strong>. The hazards tonight are wind damage, shoreline flooding around this evening’s high tide, and rain-driven flooding — not storms.</p><p><strong>Local effect:</strong> On warm-season days, cool Sound water under warmer air creates a stable layer that blunts incoming storms. Tonight that is not in play: the water (47.7°F) is already about 1°F warmer than the air, and the HRRR model keeps the air near 45–46°F through 8 PM, so the gap only widens the wrong way (to about −2°F). There is no sea breeze either — sunset was 4:33 PM and it’s a north wind. The cove should see the same conditions as Stamford, Rye, and Westchester.</p><p><strong>What would change the call:</strong> The wind alerts should step down after 7 PM as the wind eases, which would leave only the Flood Watch overnight. A new convective line on radar is very unlikely with no instability.</p>"
   },
   "wind": {
-    "forecast_window": {
-      "start": "17:00",
-      "end": "22:00"
-    },
-    "regime": "B-moderate",
-    "regime_label": "Strong northerly gradient wind easing to moderate — no sea breeze",
+    "forecast_window": {"start": "17:00", "end": "22:00"},
+    "regime": "B-strong",
+    "regime_label": "Strong north-northeast gradient wind — no sea breeze, easing and backing through the evening",
     "hourly": [
-      {
-        "time": "17:00",
-        "speed_kt": 21,
-        "gust_kt": 34,
-        "dir_deg": 10,
-        "dir_compass": "N",
-        "shift_note": "storm-force puffs, easing"
-      },
-      {
-        "time": "18:00",
-        "speed_kt": 15,
-        "gust_kt": 24,
-        "dir_deg": 12,
-        "dir_compass": "NNE",
-        "shift_note": "dropping off, puffy"
-      },
-      {
-        "time": "19:00",
-        "speed_kt": 14,
-        "gust_kt": 22,
-        "dir_deg": 10,
-        "dir_compass": "N",
-        "shift_note": "oscillating ±15°"
-      },
-      {
-        "time": "20:00",
-        "speed_kt": 14,
-        "gust_kt": 22,
-        "dir_deg": 353,
-        "dir_compass": "N",
-        "shift_note": "starting to back left"
-      },
-      {
-        "time": "21:00",
-        "speed_kt": 12,
-        "gust_kt": 19,
-        "dir_deg": 345,
-        "dir_compass": "NNW",
-        "shift_note": "left shift continuing"
-      },
-      {
-        "time": "22:00",
-        "speed_kt": 13,
-        "gust_kt": 20,
-        "dir_deg": 346,
-        "dir_compass": "NNW",
-        "shift_note": "NNW, gusty offshore"
-      }
+      {"time": "17:00", "speed_kt": 18, "gust_kt": 27, "dir_deg": 14, "dir_compass": "NNE", "shift_note": "strong and gusty — High Wind Warning in effect"},
+      {"time": "18:00", "speed_kt": 15, "gust_kt": 23, "dir_deg": 11, "dir_compass": "NNE", "shift_note": "easing, direction steady"},
+      {"time": "19:00", "speed_kt": 13, "gust_kt": 19, "dir_deg": 8, "dir_compass": "N", "shift_note": "easing, starting to back"},
+      {"time": "20:00", "speed_kt": 11, "gust_kt": 17, "dir_deg": 352, "dir_compass": "N", "shift_note": "backing to north, puffier"},
+      {"time": "21:00", "speed_kt": 10, "gust_kt": 15, "dir_deg": 345, "dir_compass": "NNW", "shift_note": "estimated — oscillating ±15°"},
+      {"time": "22:00", "speed_kt": 9, "gust_kt": 14, "dir_deg": 340, "dir_compass": "NNW", "shift_note": "estimated — shifty offshore puffs"}
     ],
-    "tactics_blurb": "This is an offshore northerly in the aftermath of a storm: gusty and shifty, backing from N to NNW through the evening. Favor the left (Field Point / Belle Haven) side, where the wind is heading, and play the puffs hard. The 5 PM hour is still at storm strength, so it's not for racing.",
+    "tactics_blurb": "Big-breeze gradient day turning into a puffy northerly: the wind backs from NNE toward NNW all evening, so the left side (looking upwind) gains on each persistent shift. Reef or depower early — gusts near 27 kt until about 7 PM.",
     "favored_side": "left",
-    "tactics_detail_html": "<p><strong>What kind of day:</strong> This is a gradient-wind day driven by the departing nor'easter, not a sea-breeze day. The Sound (48°F) is warmer than the air (45°F), an air–water temperature difference of −3°F, so there is no thermal at all, and sunset is 4:33 PM anyway. Right now the background wind is strong: RYC reads NNE 21 kt (10-min average 19 kt) gusting 38 kt, and the regional average is 22 kt. In the model it eases to the 12–15 kt range from 6 PM on, so most of the window sails as a moderate gradient breeze.</p><p><strong>Direction and shifts:</strong> The HRRR model holds the wind N to NNE through 7 PM, then backs it steadily to NNW (~345°) by 9–10 PM. That steady counterclockwise swing is a <strong>persistent left shift</strong> on top of the normal offshore oscillations. A northerly blows over land before it reaches the cove, which makes it the hardest racing direction here: puffy, with 15–30° swings and big gains and losses.</p><p><strong>Favored side:</strong> The persistent backing favors the <strong>left side</strong> going upwind, toward the Field Point / Belle Haven shore, because the boat closer to the new NNW wind gets lifted. Within that, sail the puffs. In offshore flow the pressure comes down off the land in streaks, so keep your head out of the boat and tack on the big headers rather than sailing long legs on a lift that is about to end.</p><p><strong>What the fleet will feel:</strong> At 5 PM the wind is still about 21 kt with gusts into the 30s, which is beyond safe small-boat racing and borderline for keelboats. From 6 PM it is 14–15 kt gusting low 20s, a full-hike or reefed breeze with very large gust-to-lull swings, roughly 1.6× in the model's gust factor. By 9–10 PM it is 12–13 kt gusting ~20, still lively and dark, cold, and wet in leftover rain.</p><p><strong>Caveats:</strong> The newest model run (noon) had only published through 2 PM, so the window comes from the 11 AM run. That run's 1 PM wind (NNE 21 kt) matches RYC almost exactly, which is a good sign. Gusts are estimated from the gust factor RYC is observing now and are not taken from the model.</p>"
+    "tactics_detail_html": "<p><strong>Wind type:</strong> This is a <strong>strong gradient-wind day — no sea breeze in play</strong>. The well-sited stations average 17.6 kt, and RYC is reading NE 22.5 kt gusting 27 kt (10-minute average 17.7 kt). A sea breeze needs the land air to be at least 5°F warmer than the Sound; tonight the air–water temperature difference is −1.3°F (water warmer than air) and the sun set at 4:33 PM, so the thermal engine is off entirely. The sea-breeze direction correction does not apply.</p><p><strong>Shift character:</strong> The HRRR model eases the breeze steadily from about 18 kt at 5 PM to 11 kt by 8 PM while backing from NNE (14°) through N to just west of north. That is a <strong>persistent backing shift</strong>, which pays the left side of the course looking upwind — the new wind is coming from the left.</p><p><strong>Cove geography:</strong> Early on, NNE/NE is the cove’s cleanest offshore direction — laminar and fair, if cold and windy. As it swings toward N and NNW after 8 PM the air comes over more land, and the cove turns gusty and shifty with 15–30° oscillations; play the puffs rather than a side once the backing stalls.</p><p><strong>Model vs. observations:</strong> Observations around the western Sound are about 23° to the right of the model (NE 39° vs. NNE 16°), and RYC is running a few knots above the model’s speed. Expect the early hours to be slightly more northeasterly and windier than the table shows. Gusts are estimated from RYC’s current gust factor (~1.5×).</p><p><strong>What the fleet feels:</strong> 25+ kt puffs through 7 PM are survival conditions for dinghies and a reefed-main breeze for keelboats; by 9–10 PM it settles to a manageable 9–10 kt with 14–15 kt puffs, but cold rain and a Flood Watch remain. Coastal flooding is possible around the docks until 6 PM.</p>"
   },
   "conditions": {
     "sky": "Rain",
-    "temp_f": 45.7,
-    "feels_like_f": 45.7
+    "temp_f": 47.0,
+    "feels_like_f": 47.0
   },
   "data_caveats": [
-    "Latest HRRR run (12 PM) had published only through 2 PM; the 5–10 PM wind forecast uses the previous (11 AM) HRRR run, which matches current RYC observations well.",
-    "Gust values are estimated from the gust factor currently observed at RYC (~1.6–1.8×); the model pull does not include gusts.",
-    "Marine-layer trend covers only through 2 PM; with water already warmer than air, the no-buffer call is not sensitive to this.",
+    "Latest HRRR run (3 PM) published only through 8 PM; the 9 PM and 10 PM wind rows are extrapolated from the evening trend.",
+    "Gust values are estimated from the gust factor currently observed at RYC (~1.5×); the model pull does not include gusts.",
     "Buoy 44040 (Western LIS) offline — UConn data server returning errors.",
-    "KHVN (New Haven) anemometer flagged; using its METAR report instead.",
-    "KHPN (White Plains) wind sensor missing — gust only.",
+    "KBDR, KHPN, KHVN, KGON, KFRG, and KIJD wind sensors missing in their latest reports — gusts only.",
     "NWS alert expiry times in the feed are product-update times; warning end times are taken from the alert headlines."
   ]
 }
