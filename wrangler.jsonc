@@ -25,5 +25,15 @@
       "binding": "REFRESH_COUNTS",
       "id": "18c8fff2986d4d1192c7ce9b7ba3324e"
     }
+  ],
+  // Riverside YC wind history: saved every 10 minutes, shown on the page.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "WIND_DB",
+      "database_name": "cove-wind",
+      "database_id": "96f13a05-715d-40fb-8a0c-927e775f5727",
+      "migrations_dir": "migrations"
+    }
   ]
 }

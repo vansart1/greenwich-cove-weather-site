@@ -2,7 +2,10 @@
 //
 // Routing:
 //   POST /refresh  →  forward to ntfy.sh to ping Victor's phone
+//   GET /api/wind  →  last 24 hours of Riverside YC wind (see wind.js)
 //   anything else  →  serve static asset (HTML, JSON, etc.) from the repo root
+//
+// A cron trigger (wrangler.jsonc) saves a Riverside YC reading every 10 minutes.
 //
 // Env vars (set in Cloudflare dashboard → Worker → Settings → Variables and Secrets):
 //   NTFY_TOPIC — secret topic name on ntfy.sh that Victor's phone is subscribed to
@@ -11,16 +14,25 @@
 //     IPs shared with every other Cloudflare tenant, so this endpoint gets 429'd
 //     on traffic we never sent. A token moves the limit to the account.
 
+import { handleWind, recordWind } from "./wind.js";
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/refresh" && request.method === "POST") {
       return handleRefresh(request, env);
     }
+    if (url.pathname === "/api/wind" && request.method === "GET") {
+      return handleWind(request, env, ctx);
+    }
 
     // Fall through to static asset binding.
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(event, env) {
+    await recordWind(env);
   },
 };
 

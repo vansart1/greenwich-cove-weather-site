@@ -111,6 +111,19 @@
   .tide-source { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
   .tide-source a { color: inherit; }
 
+  .wind-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px;
+    color: var(--muted); margin: 0 0 6px; }
+  .wind-legend[hidden] { display: none; }
+  .wind-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px;
+    margin-right: 6px; vertical-align: middle; }
+  #wind-chart-wrap svg { touch-action: pan-y; }
+  .wgust { fill: none; stroke: #d97706; stroke-width: 2; }
+  .wdot { stroke: #fff; stroke-width: 2; }
+  .wread { font-size: 11px; font-weight: 600; fill: var(--fg); text-anchor: end; }
+  .wcross { stroke: #888; stroke-width: 1; }
+  .warrow { stroke: #333; stroke-width: 1.5; fill: none; stroke-linecap: round;
+    stroke-linejoin: round; }
+
 </style>
 </head>
 <body>
@@ -175,6 +188,18 @@
       <a href="https://www.weather.gov/wrh/timeseries?site=KHPN">National Weather Service
       (Westchester County Airport, about 7 mi from the cove)</a>, adjusted to sea level
       and fetched live when the page loads.</p>
+  </section>
+
+  <section class="card">
+    <h2>Wind at Riverside Yacht Club</h2>
+    <p class="tide-status" id="wind-status">Loading wind readings…</p>
+    <div class="wind-legend" id="wind-legend" hidden>
+      <span><i style="background:#2563eb"></i>Wind (10-min average)</span>
+      <span><i style="background:#d97706"></i>Gusts (10-min peak)</span>
+    </div>
+    <div class="tide-chart" id="wind-chart-wrap"></div>
+    <p class="tide-source"><span id="wind-since"></span>Measured by the Riverside Yacht Club
+      weather station and saved every 10 minutes. Arrows point the way the wind is blowing.</p>
   </section>
 
   <p class="actions-note">
@@ -453,7 +478,7 @@
         return { t: Date.parse(f.properties.timestamp), qc: b.qualityControl,
                  v: typeof b.value === 'number' ? b.value / 100 : NaN };  // Pa to mbar
       }).filter(function(p) {
-        return p.t && p.v > 900 && p.v < 1100 && p.qc !== 'X';
+        return p.t >= now - 24 * HOUR && p.v > 900 && p.v < 1100 && p.qc !== 'X';
       }).sort(function(a, b) { return a.t - b.t; });
     }
 
@@ -557,7 +582,9 @@
     }
 
     var now = Date.now();
-    var start = new Date(now - 24 * HOUR).toISOString().slice(0, 19) + 'Z';
+    // Round the start down to the hour so visitors share one cached answer; a
+    // start time unique to each load takes the API 2 to 5 seconds.
+    var start = new Date(Math.floor(now / HOUR - 24) * HOUR).toISOString().slice(0, 19) + 'Z';
     fetch(API + '?start=' + start, { cache: 'no-cache' }).then(function(r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
@@ -569,6 +596,164 @@
     }).catch(function() {
       statusEl.textContent =
         'Pressure data unavailable right now \u2014 see the National Weather Service link below.';
+      chartEl.innerHTML = '';
+    });
+  })();
+
+  // Wind card: draw the last 24 hours of Riverside YC readings saved by the
+  // site's Worker.
+  (function() {
+    var HOUR = 3600000;
+    var MAX_GAP = 0.6 * HOUR;   // break the line if about three readings are missing
+    var STALE = 0.75 * HOUR;
+    var W = 640, H = 262, L = 36, R = 12, T = 30, B = 62;
+
+    var statusEl = document.getElementById('wind-status');
+    var chartEl = document.getElementById('wind-chart-wrap');
+    var legendEl = document.getElementById('wind-legend');
+    var sinceEl = document.getElementById('wind-since');
+    if (!statusEl || !chartEl) return;
+
+    // Always show cove time, whatever timezone the visitor is in.
+    function coveFmt(t, opts) {
+      opts.timeZone = 'America/New_York';
+      return new Intl.DateTimeFormat('en-US', opts).format(new Date(t));
+    }
+    function fmtTime(t) { return coveFmt(t, { hour: 'numeric', minute: '2-digit' }); }
+    function fmtWhen(t, now) {
+      var o = { weekday: 'short', month: 'short', day: 'numeric' };
+      var day = coveFmt(t, o);
+      return (day === coveFmt(now, o) ? '' : day + ', ') + fmtTime(t);
+    }
+    function compass(deg) {
+      return ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW',
+              'WSW', 'W', 'WNW', 'NW', 'NNW'][Math.round(deg / 22.5) % 16];
+    }
+
+    function renderStatus(last, now) {
+      var from = last.dir === null ? '' : ' from the ' + compass(last.dir);
+      var calm = Math.round(last.gust) === 0;
+      var s = '<strong>' + (calm ? 'Calm' : Math.round(last.avg) + ' kt, gusting ' +
+              Math.round(last.gust)) + '</strong>' + (calm ? '' : from) +
+              ' <span class="tide-when">as of ' + fmtWhen(last.t, now) + '</span>';
+      if (now - last.t > STALE) s += ' \u2014 no newer readings from the station';
+      statusEl.innerHTML = s;
+    }
+
+    function renderChart(pts, now) {
+      var t0 = now - 24 * HOUR, last = pts[pts.length - 1], peak = pts[0];
+      pts.forEach(function(p) { if (p.gust >= peak.gust) peak = p; });
+      var step = peak.gust > 40 ? 10 : 5;
+      var vmax = Math.max(15, Math.ceil((peak.gust + 1) / step) * step);
+      function x(t) { return L + (W - L - R) * (t - t0) / (24 * HOUR); }
+      function y(v) { return T + (H - T - B) * (vmax - v) / vmax; }
+
+      var s = '<text x="' + (L - 5) + '" y="' + (T - 12) + '" class="tyl">knots</text>';
+      for (var v = 0; v <= vmax; v += step) {
+        s += '<line x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) +
+             '" y2="' + y(v).toFixed(1) + '" class="tg"/>' +
+             '<text x="' + (L - 5) + '" y="' + (y(v) + 3).toFixed(1) +
+             '" class="tyl">' + v + '</text>';
+      }
+      var names = { 0: '12 AM', 6: '6 AM', 12: 'Noon', 18: '6 PM' };
+      for (var t = Math.ceil(t0 / HOUR) * HOUR; t <= now; t += HOUR) {
+        var name = names[parseInt(coveFmt(t, { hour: '2-digit', hour12: false }), 10) % 24];
+        if (!name) continue;
+        var tx = Math.min(Math.max(x(t), L + 14), W - R - 14);
+        s += '<text x="' + tx.toFixed(1) + '" y="' + (H - B + 18) + '" class="txl">' +
+             name + '</text>';
+      }
+
+      var runs = [[pts[0]]];
+      for (var i = 1; i < pts.length; i++) {
+        if (pts[i].t - pts[i - 1].t > MAX_GAP) runs.push([]);
+        runs[runs.length - 1].push(pts[i]);
+      }
+      function path(r, key) {
+        return 'M' + r.map(function(p) {
+          return x(p.t).toFixed(1) + ' ' + y(p[key]).toFixed(1);
+        }).join('L');
+      }
+      runs.forEach(function(r) {
+        var a = path(r, 'avg');
+        s += '<path d="' + a + 'L' + x(r[r.length - 1].t).toFixed(1) + ' ' + y(0) +
+             'L' + x(r[0].t).toFixed(1) + ' ' + y(0) + 'Z" class="tarea"/>' +
+             '<path d="' + path(r, 'gust') + '" class="wgust"/>' +
+             '<path d="' + a + '" class="tline"/>';
+      });
+
+      // One arrow per 2 hours: the speed-weighted average direction, so a wind
+      // swinging either side of north doesn't average out to south.
+      for (var k = 0; k < 12; k++) {
+        var a0 = t0 + k * 2 * HOUR, u = 0, w = 0;
+        pts.forEach(function(p) {
+          if (p.dir === null || p.t < a0 || p.t >= a0 + 2 * HOUR) return;
+          var rad = p.dir * Math.PI / 180;
+          u += p.avg * Math.sin(rad); w += p.avg * Math.cos(rad);
+        });
+        if (Math.abs(u) + Math.abs(w) < 0.5) continue;
+        var deg = (Math.atan2(u, w) * 180 / Math.PI + 360) % 360;
+        var ax = x(a0 + HOUR).toFixed(1);
+        s += '<g transform="translate(' + ax + ' ' + (H - 27) + ') rotate(' +
+             Math.round(deg + 180) + ')"><path d="M0 7V-7M-4 -3L0 -7L4 -3" class="warrow"/></g>' +
+             '<text x="' + ax + '" y="' + (H - 6) + '" class="txl">' + compass(deg) + '</text>';
+      }
+
+      // Label the peak gust and mark the latest pair.
+      var px = Math.min(Math.max(x(peak.t), L + 34), W - R - 34);
+      s += '<text x="' + px.toFixed(1) + '" y="' + (y(peak.gust) - 8).toFixed(1) +
+           '" class="thl">Peak ' + Math.round(peak.gust) + ' kt</text>';
+      s += '<circle cx="' + x(last.t).toFixed(1) + '" cy="' + y(last.gust).toFixed(1) +
+           '" r="4.5" class="wdot" fill="#d97706"/>' +
+           '<circle cx="' + x(last.t).toFixed(1) + '" cy="' + y(last.avg).toFixed(1) +
+           '" r="4.5" class="wdot" fill="#2563eb"/>';
+      s += '<g id="wind-hover" visibility="hidden"><line y1="' + T + '" y2="' + (H - B) +
+           '" class="wcross"/><text x="' + (W - R) + '" y="12" class="wread"></text></g>';
+
+      chartEl.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H +
+        '" xmlns="http://www.w3.org/2000/svg" role="img" ' +
+        'aria-label="Wind speed and gusts in knots over the last 24 hours, with direction">' +
+        s + '</svg>';
+
+      // Hover or tap: read out the nearest reading.
+      var svg = chartEl.firstChild, g = svg.querySelector('#wind-hover');
+      function show(e) {
+        var box = svg.getBoundingClientRect();
+        var t = t0 + ((e.clientX - box.left) * W / box.width - L) / (W - L - R) * 24 * HOUR;
+        var p = pts.reduce(function(a, b) {
+          return Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a;
+        });
+        var lx = x(p.t).toFixed(1);
+        g.firstChild.setAttribute('x1', lx);
+        g.firstChild.setAttribute('x2', lx);
+        g.lastChild.textContent = fmtTime(p.t) + ': ' + Math.round(p.avg) +
+          ' kt, gusting ' + Math.round(p.gust) + (p.dir === null ? '' : ', ' + compass(p.dir));
+        g.setAttribute('visibility', 'visible');
+      }
+      svg.addEventListener('pointermove', show);
+      svg.addEventListener('pointerdown', show);
+      svg.addEventListener('pointerleave', function() {
+        g.setAttribute('visibility', 'hidden');
+      });
+    }
+
+    fetch('/api/wind', { cache: 'no-cache' }).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(j) {
+      var now = Date.now();
+      var pts = j.readings.map(function(r) {
+        return { t: r[0] * 1000, avg: r[1], gust: r[2], dir: r[3] };
+      }).filter(function(p) { return p.t > now - 24 * HOUR; });
+      if (!pts.length) throw new Error('empty');
+      renderStatus(pts[pts.length - 1], now);
+      renderChart(pts, now);
+      legendEl.hidden = false;
+      if (pts[0].t - (now - 24 * HOUR) > 2 * HOUR) {
+        sinceEl.textContent = 'Showing readings since ' + fmtWhen(pts[0].t, now) + '. ';
+      }
+    }).catch(function() {
+      statusEl.textContent = 'Wind readings unavailable right now.';
       chartEl.innerHTML = '';
     });
   })();
