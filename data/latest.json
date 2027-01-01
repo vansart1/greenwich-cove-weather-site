@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T16:01:27-05:00",
+  "generated_at": "2027-01-01T16:01:00-05:00",
   "storm": {
     "risk_level": "low",
-    "summary_layperson": "No storms anywhere nearby tonight — just a clear, cold New Year's Eve with a light northwest breeze.",
+    "summary_layperson": "No storms anywhere nearby this evening — just a clear, cold, nearly calm New Year's night.",
     "local_effect": "neutral",
-    "local_effect_blurb": "No marine-layer buffer: the 48°F Sound is already warmer than the air (–3°F gap at 4 PM), and the gap only widens to about –12°F by 8 PM as the air cools — the Sound plays no protective role tonight.",
-    "detail_html": "<p><strong>Regional picture:</strong> KOKX radar shows no echoes at all in the approach sector, there are no NWS watches, warnings, or advisories, and the atmosphere is completely stable — <strong>0 J/kg of CAPE</strong> (convective energy). The forecast is simply \"Sunny\", high near 42°F and falling. There is moderate wind shear aloft (about 28–35 kt from the southwest), but with no instability to work with, shear alone cannot build a storm.</p><p><strong>Local modifier:</strong> none. The Sound's usual protective trick — a cool layer of air sitting over cooler water that chokes incoming storms — needs the air to be at least ~5°F warmer than the water. Tonight it's the reverse: Sound water is <strong>47.8°F</strong> and the air is about 45°F now, falling into the mid-30s by 8 PM. The Sound holds its temperature while the air cools after sunset, so the gap moves further in the wrong direction all evening (about <strong>–12°F by 8 PM</strong>). There's also no sea breeze — sunset was at 4:35 PM and the water is warmer than the land.</p><p><strong>Cove vs. surrounding towns:</strong> identical. With no storms and no local mechanism in play, the cove will feel the same as Stamford, Rye, or inland Greenwich: dry, clear, and cold.</p><p><strong>What would change the call:</strong> realistically nothing in this window. A storm risk would need new radar echoes upstream or a watch/advisory from NWS Upton — neither is in the pipeline tonight.</p>"
+    "local_effect_blurb": "No marine-layer buffer: the 48°F Sound is already warmer than the air (–8°F gap at 4 PM), and the gap widens to about –15°F by 8 PM as the air cools — the Sound plays no protective role tonight.",
+    "detail_html": "<p><strong>Regional picture:</strong> KOKX radar shows no echoes in the approach sector, there are no NWS watches, warnings, or advisories, and the atmosphere is completely stable — <strong>0 J/kg of CAPE</strong> (convective energy). The NWS forecast is simply \"Sunny\", high near 43°F and falling. Winds aloft are strong (about <strong>50 kt of shear</strong> from the west), but with no instability to work with, shear alone cannot build a storm.</p><p><strong>Local modifier:</strong> none. The Sound's usual protective trick — a cool, stable layer of air over cooler water that chokes incoming storms — needs the air to be at least ~5°F warmer than the water. Tonight it's the reverse: Sound water is <strong>47.7°F</strong> and the air is about 39–41°F now, falling to the low 30s by 8 PM. The Sound holds its temperature while the air cools after sunset, so the gap moves further in the wrong direction all evening (about <strong>–15°F by 8 PM</strong>). There's no sea breeze either — sunset was at 4:36 PM and the water is warmer than the land.</p><p><strong>Cove vs. surrounding towns:</strong> identical. With no storms and no local mechanism in play, the cove will feel the same as Stamford, Rye, or inland Greenwich: dry, clear, and cold.</p><p><strong>What would change the call:</strong> realistically nothing in this window. A storm risk would need new radar echoes upstream or a watch/advisory from NWS Upton — neither is in the pipeline tonight.</p>"
   },
   "wind": {
     "forecast_window": {
@@ -13,69 +13,71 @@
       "end": "22:00"
     },
     "regime": "B-light",
-    "regime_label": "Light northwest gradient wind — no sea breeze, fading after dark",
+    "regime_label": "Near-calm gradient wind — no sea breeze, light northerly filling in after dark",
     "hourly": [
       {
         "time": "17:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 340,
-        "dir_compass": "NNW",
-        "shift_note": "puffy offshore, oscillating ±15°"
+        "speed_kt": 2,
+        "gust_kt": 4,
+        "dir_deg": 96,
+        "dir_compass": "E",
+        "shift_note": "near calm, direction wandering"
       },
       {
         "time": "18:00",
-        "speed_kt": 6,
-        "gust_kt": 9,
-        "dir_deg": 350,
-        "dir_compass": "N",
-        "shift_note": "veering toward north"
+        "speed_kt": 2,
+        "gust_kt": 3,
+        "dir_deg": 13,
+        "dir_compass": "NNE",
+        "shift_note": "swinging toward north, drifting"
       },
       {
         "time": "19:00",
-        "speed_kt": 6,
-        "gust_kt": 8,
-        "dir_deg": 345,
-        "dir_compass": "NNW",
-        "shift_note": "steady-ish, gusts damping"
+        "speed_kt": 4,
+        "gust_kt": 6,
+        "dir_deg": 25,
+        "dir_compass": "NNE",
+        "shift_note": "light northerly filling in"
       },
       {
         "time": "20:00",
         "speed_kt": 5,
         "gust_kt": 7,
-        "dir_deg": 330,
-        "dir_compass": "NNW",
-        "shift_note": "softening, backing slightly"
+        "dir_deg": 6,
+        "dir_compass": "N",
+        "shift_note": "light northerly, puffy off the land"
       },
       {
         "time": "21:00",
-        "speed_kt": 4,
-        "gust_kt": 6,
-        "dir_deg": 325,
-        "dir_compass": "NW",
-        "shift_note": "light, may go variable (extrapolated)"
+        "speed_kt": 5,
+        "gust_kt": 7,
+        "dir_deg": 0,
+        "dir_compass": "N",
+        "shift_note": "light and puffy (extrapolated)"
       },
       {
         "time": "22:00",
-        "speed_kt": 4,
-        "gust_kt": 6,
-        "dir_deg": 325,
-        "dir_compass": "NW",
+        "speed_kt": 5,
+        "gust_kt": 7,
+        "dir_deg": 0,
+        "dir_compass": "N",
         "shift_note": "light and patchy (extrapolated)"
       }
     ],
-    "tactics_blurb": "Light, puffy northwest breeze blowing off the land — best average pressure sits mid-cove, away from the lee of the trees and houses on the north shore. Stay center and play the puffs; expect it to get lighter and patchier as the night goes on.",
+    "tactics_blurb": "Close to calm early, then a light, puffy northerly drifting off the land after 7 PM — best average pressure sits mid-cove, away from the north-shore lee. Stay center, keep the boat moving, and hunt the puffs rolling off the shore.",
     "favored_side": "center",
-    "tactics_detail_html": "<p><strong>Regime call:</strong> this is a <strong>light gradient-wind evening — no sea breeze in play</strong>. A sea breeze needs the land to be warmer than the water; tonight the air–water temperature difference is <strong>–3.2°F</strong> (air colder than the 48°F Sound), no coastal stations are showing southerly flow, and the sun set at 4:35 PM, before the window opens. The wind is the large-scale northwest flow behind high pressure (1021 hPa), averaging about <strong>7.8 kt</strong> across the reliable stations — just under the 8 kt line between light and moderate.</p><p><strong>Right now:</strong> Riverside YC reads NNW 5.6 kt gusting 9.7 (10-minute average 7.4); the western Sound buoy shows NNW 9 gusting 14. The whole Sound agrees on north-northwest, and the backdoor sentinels (Boston, Providence, Groton) are all NW–NNW, so no easterly surge is coming.</p><p><strong>Model vs. observations:</strong> the HRRR model has the cove at only 3–5 kt, roughly half what stations are actually reading, so the table blends the model's trend toward the observed speeds. The model also stops at 8 PM this cycle; the 9 and 10 PM rows are extrapolated from the evening trend and should be read as lower confidence.</p><p><strong>Where the pressure is:</strong> a north-northwest wind blows off the land, over trees and houses, before reaching the cove. That makes it gusty and shifty with oscillations of 15–30°, puffs rolling off the north shore with holes between them. Best average pressure is usually in the middle of the cove, away from the immediate shore lee — stay center and tack on the big headers rather than banging a corner.</p><p><strong>Through the evening:</strong> with a gradient wind, sunset doesn't switch it off, but on a light night the air near the surface cools and stabilizes, which damps the gusts and lets the breeze fade. Expect roughly 6 kt early, easing to 4–5 kt by 8–10 PM, with the direction getting less reliable as it lightens. Practically: drifter territory for heavier boats late in the window, and very cold on the water — air in the mid-30s.</p>"
+    "tactics_detail_html": "<p><strong>Regime call:</strong> this is a <strong>light gradient-wind evening — no sea breeze in play</strong>. A sea breeze needs the land to be warmer than the water; tonight the air–water temperature difference is <strong>–8.5°F</strong> (air colder than the 48°F Sound), and the sun set at 4:36 PM, before the window opens. High pressure (about 1022 hPa) is sitting overhead, so the large-scale wind is very weak — reliable stations average only <strong>3.5 kt</strong>, well under the 8 kt line between light and moderate.</p><p><strong>Right now:</strong> Riverside YC reads SSE 2.0 kt gusting 3.4 (10-minute average 1.8), and the waterfront stations in Old Greenwich and Port Chester are at or near zero. Coastal METARs (Bridgeport, White Plains, New Haven) show a faint southerly around 5 kt — leftover daytime drift, not a true sea breeze. The backdoor sentinels (Boston, Providence, Groton) are light and scattered, so no easterly surge is coming.</p><p><strong>Model vs. observations:</strong> the HRRR model's speeds match the cove well (about 2 kt now). Its direction (SE) disagrees with the western-Sound station median (WSW) by over 100°, but at 0–2 kt that median is mostly noise — RYC's SSE is close to the model. Because this is a gradient-wind day, not a sea-breeze day, the sea-breeze direction correction does not apply. The model stops at 8 PM this cycle; the 9 and 10 PM rows are extrapolated from the evening trend and should be read as lower confidence.</p><p><strong>Through the evening:</strong> the model swings the wind from east through north-northeast around 6 PM — essentially a drifting, directionless hour — then fills in a light northerly of about <strong>4–5 kt by 7–8 PM</strong> as the land cools faster than the Sound. A north wind blows off the land, over trees and houses, so what breeze there is will be puffy and shifty with big oscillations and holes between puffs. Best average pressure is usually mid-cove, away from the immediate shore lee; don't bang a corner.</p><p><strong>What racers will feel:</strong> drifter conditions through about 6:30 PM — a postponement or abandonment is likely for anything scheduled early in the window. Later, 4–5 kt is enough for light boats to get around but marginal for heavier keelboats. It will also be genuinely cold on the water: air in the low-to-mid 30s by 8 PM.</p>"
   },
   "conditions": {
     "sky": "Sunny",
-    "temp_f": 46.4,
-    "feels_like_f": 46.4
+    "temp_f": 41.4,
+    "feels_like_f": 41.4
   },
   "data_caveats": [
     "HRRR forecast hours f06–f12 unavailable this cycle — 21:00 and 22:00 wind rows are extrapolated from the evening trend.",
-    "HRRR wind speeds running about half of observed (3–5 kt modeled vs. 6–9 kt at RYC and buoy 44040); hourly speeds blended toward observations.",
-    "Window opens after sunset (4:35 PM) — no thermal cycle in play."
+    "Buoy 44040 stale (last wind reading 135 min ago); its water temperature (27 min old) is still current.",
+    "HRRR does not model gusts here — gust values are estimated from speed and the cove's offshore-wind gustiness.",
+    "Model vs. observed direction diverges ~111° (HRRR SE vs. western-Sound median WSW), but with most stations at 0–2 kt the observed median is unreliable.",
+    "Window opens after sunset (4:36 PM) — no thermal cycle in play."
   ]
 }
